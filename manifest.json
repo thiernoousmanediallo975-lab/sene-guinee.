@@ -1,0 +1,11 @@
+{
+  "name": "SÉNÉ GUINÉE",
+  "short_name": "SÉNÉ GUINÉE",
+  "description": "Application de transfert Sénégal - Guinée",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#087443",
+  "orientation": "portrait"
+}
