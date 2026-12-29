@@ -1,1 +1,84 @@
-index.html
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b9a"><title>SÉNÉ GUINÉE — Préversion V5</title>
+<style>
+:root{--b:#073b9a;--b2:#0872df;--bg:#f2f6fd;--ink:#14233c;--muted:#687891}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(140deg,#0877e8,#06266e);color:#fff;padding:22px 18px 26px;border-radius:0 0 25px 25px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:54px;height:54px;border-radius:16px;background:#fff;color:var(--b);display:grid;place-items:center;font-weight:900;font-size:20px;border:3px solid #75ceff}
+.brand strong{font-size:21px}.brand small{display:block;color:#dcecff;margin-top:4px}
+main{max-width:520px;margin:auto;padding:16px}.card{background:white;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 8px 24px #12345a0c}
+h2{font-size:19px;margin:0 0 14px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:16px 0}
+button{border:0;border-radius:11px;padding:12px 8px;font-weight:700;cursor:pointer}.tab{background:#e4edfb;color:#24466f}.tab.active{background:var(--b);color:white}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
+input,select{width:100%;padding:13px;border:1px solid #d5deeb;border-radius:11px;font-size:16px;background:#fff;color:var(--ink)}
+.primary{width:100%;background:var(--b2);color:#fff;padding:14px;margin-top:16px;font-size:15px}
+.secondary{background:#e8f0fc;color:var(--b);width:100%;margin-top:9px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #edf0f5;font-size:14px}.row:last-child{border:0}
+.switch{display:flex;gap:8px}.switch button{flex:1;background:#edf3ff;color:#17447d}.switch button.selected{background:#dceaff;outline:2px solid #2877d7}
+.hidden{display:none}.notice{background:#fff5d7;color:#715500;padding:11px;border-radius:10px;font-size:12px;line-height:1.5}
+.tag{font-size:11px;background:#fff1c2;color:#795900;padding:5px 8px;border-radius:20px}
+.support{display:block;text-align:center;margin:18px auto;color:#08734d;font-weight:700;text-decoration:none}
+footer{text-align:center;color:#8390a5;font-size:11px;padding:14px}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">SG</div><div><strong>SÉNÉ GUINÉE</strong><small>Transférez facilement entre deux pays</small></div></div></header>
+<main>
+<section class="card"><div class="muted">Bienvenue dans la maquette</div><div id="welcome" style="font-size:22px;font-weight:800;margin:6px 0">Espace de démonstration</div><div class="notice">PRÉVERSION DE TEST — aucun paiement réel, aucun dépôt et aucun retrait ne sont possibles.</div><div class="muted" style="margin-top:8px">Fondateur : Thierno Ousmane Diallo</div></section>
+<nav class="tabs">
+<button class="tab active" data-tab="account">Compte</button><button class="tab" data-tab="send">Envoyer</button><button class="tab" data-tab="receive">Recevoir</button><button class="tab" data-tab="history">Historique</button><button class="tab" data-tab="admin">Admin</button>
+</nav>
+<section id="account" class="card">
+<h2>Compte client (démo)</h2>
+<div id="accountStatus" class="notice">Crée un compte de test avec un nom, un numéro et un code PIN fictifs.</div>
+<div id="registerForm">
+<label>Nom complet</label><input id="fullName" placeholder="Ex. Amadou Diallo">
+<label>Numéro de téléphone</label><input id="regPhone" type="tel" placeholder="Ex. 770000000">
+<label>Créer un code PIN (4 chiffres)</label><input id="regPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN fictif">
+<button class="primary" onclick="register()">Créer mon compte de démonstration</button>
+</div>
+<div id="loginForm" class="hidden">
+<label>Numéro de téléphone</label><input id="loginPhone" type="tel" placeholder="Numéro utilisé à l'inscription">
+<label>Code PIN</label><input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN">
+<button class="primary" onclick="login()">Se connecter</button>
+</div>
+<div id="logged" class="hidden"><div class="row"><span>Client connecté</span><strong id="clientName"></strong></div><button class="secondary" onclick="logout()">Se déconnecter</button></div>
+<p class="muted">Important : compte local de démonstration uniquement. Les données restent dans le stockage de ce navigateur sur cet appareil et ne sont pas synchronisées. N’utilise aucun vrai mot de passe, PIN Mobile Money ou code secret.</p>
+</section>
+<section id="send" class="card hidden">
+<h2>Effectuer un transfert (simulation)</h2>
+<div class="switch"><button id="sn" class="selected" onclick="setDirection('sn')">🇸🇳 Sénégal → Guinée 🇬🇳</button><button id="gn" onclick="setDirection('gn')">🇬🇳 Guinée → Sénégal 🇸🇳</button></div>
+<label>Nom du destinataire</label><input id="recipient" placeholder="Nom complet">
+<label>Téléphone du destinataire</label><input id="phone" type="tel" placeholder="Numéro de téléphone">
+<label id="amountLabel">Montant à envoyer (FCFA)</label><input id="amountInput" type="number" min="100" step="100" placeholder="Ex. 10 000">
+<label>Mode de paiement</label><select id="method"><option>Orange Money Sénégal</option><option>Wave Sénégal</option><option>Orange Money Guinée</option></select>
+<div class="row"><span>Commission (5 %)</span><strong id="feePreview">0 FCFA</strong></div><div class="row"><span>Montant total débité</span><strong id="debitPreview">0 FCFA</strong></div><label id="rateLabel">Taux de conversion indicatif (1 FCFA = ? GNF)</label><input id="rate" type="number" min="0" step="0.0001" placeholder="Saisir le taux confirmé"><div class="row"><span>Montant estimé reçu</span><strong id="payoutPreview">À calculer</strong></div>
+<button class="primary" onclick="simulate()">Simuler le transfert</button>
+<p class="muted">Simulation uniquement : aucun paiement réel. Le taux doit être confirmé avant tout vrai transfert.</p>
+</section>
+<section id="receive" class="card hidden"><h2>Recevoir un transfert (simulation)</h2><label>Nom du bénéficiaire</label><input id="receiverName" placeholder="Nom complet"><label>Téléphone en Guinée</label><input id="receiverPhone" type="tel" placeholder="Numéro Orange Money"><label>Référence du transfert</label><input id="receiverRef" placeholder="Référence fournie par l’expéditeur"><button class="primary" onclick="simulateReceive()">Enregistrer une réception simulée</button><p class="muted">Aucun fonds ne sera crédité. La réception réelle nécessite un partenaire de paiement agréé.</p><div id="receiveStatus" class="muted"></div></section>
+<section id="history" class="card hidden"><h2>Historique personnel</h2><h3 style="font-size:15px">Transferts</h3><div id="records" class="muted">Connecte-toi pour consulter tes transferts de démonstration.</div><h3 style="font-size:15px;margin-top:18px">Demandes de réception</h3><div id="receiptRecords" class="muted">Aucune demande enregistrée.</div></section>
+<section id="admin" class="card hidden"><h2>Administration locale (démo)</h2><div id="adminGate"><div class="notice">Accès de démonstration seulement. Ce verrou local ne constitue pas une sécurité réelle.</div><label>Code administrateur de démonstration</label><input id="adminPin" type="password" placeholder="Code démo"><button class="primary" onclick="unlockAdmin()">Déverrouiller</button></div><div id="adminPanel" class="hidden"><div class="row"><span>Volume envoyé depuis le Sénégal</span><strong id="funds">0 FCFA</strong></div><div class="row"><span>Volume envoyé depuis la Guinée</span><strong id="fundsGnf">0 GNF</strong></div><div class="row"><span>Commissions simulées non encaissées</span><strong id="earned">0 FCFA / 0 GNF</strong></div><div class="row"><span>Commissions réellement encaissées</span><strong>0 FCFA / 0 GNF</strong></div><div class="row"><span>Frais partenaires et charges</span><strong>Non renseignés</strong></div><div class="row"><span>Nombre de transferts</span><strong id="count">0</strong></div><div class="row"><span>Demandes de réception</span><strong id="receiptCount">0</strong></div><p class="muted">Tous les chiffres sont des simulations enregistrées uniquement sur cet appareil. Aucune commission n’est encaissée et aucun bénéfice réel n’est calculé. Les fonds clients, paiements et partenaires ne sont pas connectés. Code de démonstration : SG2026. Le verrou local et le stockage du navigateur ne sont pas sécurisés.</p><button class="secondary" onclick="lockAdmin()">Verrouiller l’administration</button></div></section>
+<p class="muted" style="text-align:center">Assistance et coordonnées du partenaire de paiement : à confirmer avant lancement.</p>
+<footer>© SÉNÉ GUINÉE · Préversion V5 · Fondateur : Thierno Ousmane Diallo</footer></main>
+<script>
+let direction='sn',user=null,users=JSON.parse(localStorage.getItem('sg_users')||'{}'),items=JSON.parse(localStorage.getItem('sg_items')||'[]'),receipts=JSON.parse(localStorage.getItem('sg_receipts')||'[]'),adminUnlocked=false;
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['account','send','receive','history','admin'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='history')render();}));
+function register(){let name=val('fullName'),phone=val('regPhone'),pin=val('regPin');if(!name||!phone||!/^\d{4}$/.test(pin)){alert('Remplis le nom, le numéro et un PIN fictif de 4 chiffres.');return;}if(users[phone]){alert('Ce numéro existe déjà dans cette maquette. Connecte-toi.');return;}users[phone]={name,pin};localStorage.setItem('sg_users',JSON.stringify(users));user={phone,name};updateAccount();alert('Compte de démonstration créé.');}
+function login(){let phone=val('loginPhone'),pin=val('loginPin');if(users[phone]&&users[phone].pin===pin){user={phone,name:users[phone].name};updateAccount();alert('Connexion de démonstration réussie.');}else alert('Numéro ou PIN incorrect.');}
+function logout(){user=null;updateAccount();}
+function updateAccount(){let on=!!user;document.getElementById('registerForm').classList.toggle('hidden',on||Object.keys(users).length>0);document.getElementById('loginForm').classList.toggle('hidden',on||Object.keys(users).length===0);document.getElementById('logged').classList.toggle('hidden',!on);document.getElementById('accountStatus').textContent=on?'Tu es connecté dans cette démonstration.':(Object.keys(users).length?'Connecte-toi avec ton compte de démonstration.':'Crée un compte de test avec un nom, un numéro et un code PIN fictifs.');document.getElementById('clientName').textContent=on?user.name:'';document.getElementById('welcome').textContent=on?'Bonjour, '+user.name:'Espace de démonstration';render();}
+function val(id){return document.getElementById(id).value.trim()}
+function setDirection(d){direction=d;document.getElementById('sn').classList.toggle('selected',d==='sn');document.getElementById('gn').classList.toggle('selected',d==='gn');document.getElementById('method').innerHTML=d==='sn'?'<option>Orange Money Sénégal</option><option>Wave Sénégal</option>':'<option>Orange Money Guinée</option>';document.getElementById('amountLabel').textContent=d==='sn'?'Montant à envoyer (FCFA)':'Montant à envoyer (GNF)';document.getElementById('rateLabel').textContent=d==='sn'?'Taux indicatif (1 FCFA = ? GNF)':'Taux indicatif (1 GNF = ? FCFA)';document.getElementById('amountInput').placeholder=d==='sn'?'Ex. 10 000':'Ex. 100 000';preview();}
+function simulate(){if(!user){alert('Crée un compte de démonstration ou connecte-toi avant de tester.');document.querySelector('[data-tab="account"]').click();return;}let name=val('recipient'),phone=val('phone'),amount=Number(val('amountInput')),method=val('method');if(!name||!phone||!Number.isFinite(amount)||amount<100){alert('Renseigne le nom, le téléphone et un montant d’au moins 100 unités de la devise.');return;}let fee=Math.round(amount*0.05),rate=Number(val('rate')),sourceCurrency=direction==='sn'?'FCFA':'GNF',targetCurrency=direction==='sn'?'GNF':'FCFA';items.unshift({owner:user.phone,name,phone,amount,fee,rate,payout:rate>0?Math.round(amount*rate):null,sourceCurrency,targetCurrency,method,direction,date:new Date().toLocaleString('fr-FR')});localStorage.setItem('sg_items',JSON.stringify(items));render();alert('Simulation enregistrée. Aucun argent réel n’a été envoyé.');['recipient','phone','amountInput'].forEach(id=>document.getElementById(id).value='');preview();}
+function render(){let mine=user?items.filter(x=>x.owner===user.phone):[],senegal=items.filter(x=>x.direction==='sn'),guinea=items.filter(x=>x.direction==='gn'),feeFcfa=senegal.reduce((a,x)=>a+(x.fee||0),0),feeGnf=guinea.reduce((a,x)=>a+(x.fee||0),0),fundsFcfa=senegal.reduce((a,x)=>a+x.amount,0),fundsGnf=guinea.reduce((a,x)=>a+x.amount,0);document.getElementById('records').innerHTML=!user?'Connecte-toi pour consulter tes transferts.':mine.length?mine.map(x=>`<div class="row"><div><strong>${esc(x.name)}</strong><div class="muted">${x.direction==='sn'?'Sénégal → Guinée':'Guinée → Sénégal'} · ${esc(x.method)}<br>${esc(x.date)}</div></div><div style="text-align:right"><strong>${x.amount.toLocaleString('fr-FR')} ${x.sourceCurrency||'FCFA'}</strong><div class="muted">Commission : ${(x.fee||0).toLocaleString('fr-FR')} ${x.sourceCurrency||'FCFA'}</div><div class="muted">Bénéficiaire estimé : ${x.payout===null?'Taux non saisi':x.payout.toLocaleString('fr-FR')+' '+(x.targetCurrency||'GNF')}</div><div class="tag">Simulation</div></div></div>`).join(''):'Aucun transfert pour ce compte.';let mineReceipts=user?receipts.filter(x=>x.owner===user.phone):[];document.getElementById('receiptRecords').innerHTML=!user?'Connecte-toi pour consulter tes demandes.':mineReceipts.length?mineReceipts.map(x=>`<div class="row"><div><strong>${esc(x.n)}</strong><div class="muted">${esc(x.p)} · Réf. ${esc(x.r)}<br>${esc(x.date)}</div></div><span class="tag">Simulation</span></div>`).join(''):'Aucune demande enregistrée.';document.getElementById('earned').textContent=feeFcfa.toLocaleString('fr-FR')+' FCFA / '+feeGnf.toLocaleString('fr-FR')+' GNF';document.getElementById('count').textContent=items.length;document.getElementById('funds').textContent=fundsFcfa.toLocaleString('fr-FR')+' FCFA';document.getElementById('fundsGnf').textContent=fundsGnf.toLocaleString('fr-FR')+' GNF';document.getElementById('receiptCount').textContent=receipts.length;}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+updateAccount();
+document.getElementById('amountInput').addEventListener('input',preview);document.getElementById('rate').addEventListener('input',preview);function preview(){let a=Number(val('amountInput'))||0,f=Math.round(a*.05),r=Number(val('rate'))||0,src=direction==='sn'?'FCFA':'GNF',dst=direction==='sn'?'GNF':'FCFA';document.getElementById('feePreview').textContent=f.toLocaleString('fr-FR')+' '+src;document.getElementById('debitPreview').textContent=(a+f).toLocaleString('fr-FR')+' '+src;document.getElementById('payoutPreview').textContent=r>0?Math.round(a*r).toLocaleString('fr-FR')+' '+dst:'À calculer';}
+function unlockAdmin(){if(val('adminPin')==='SG2026'){adminUnlocked=true;document.getElementById('adminGate').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');render();}else alert('Code incorrect.');}
+function lockAdmin(){adminUnlocked=false;document.getElementById('adminGate').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden');document.getElementById('adminPin').value='';}
+function simulateReceive(){if(!user){alert('Connecte-toi d’abord.');return;}let n=val('receiverName'),p=val('receiverPhone'),r=val('receiverRef');if(!n||!p||!r){alert('Complète les trois champs.');return;}receipts.unshift({owner:user.phone,n,p,r,date:new Date().toLocaleString('fr-FR')});localStorage.setItem('sg_receipts',JSON.stringify(receipts));document.getElementById('receiveStatus').textContent='Demande de réception simulée enregistrée. Aucun argent crédité.';['receiverName','receiverPhone','receiverRef'].forEach(id=>document.getElementById(id).value='');}
+</script></body></html>
