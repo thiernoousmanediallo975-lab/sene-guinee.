@@ -1,4 +1,5 @@
-<!doctype html>
+<!doctype html><link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#087443">
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -81,4 +82,10 @@ document.getElementById('amountInput').addEventListener('input',preview);documen
 function unlockAdmin(){if(val('adminPin')==='SG2026'){adminUnlocked=true;document.getElementById('adminGate').classList.add('hidden');document.getElementById('adminPanel').classList.remove('hidden');render();}else alert('Code incorrect.');}
 function lockAdmin(){adminUnlocked=false;document.getElementById('adminGate').classList.remove('hidden');document.getElementById('adminPanel').classList.add('hidden');document.getElementById('adminPin').value='';}
 function simulateReceive(){if(!user){alert('Connecte-toi d’abord.');return;}let n=val('receiverName'),p=val('receiverPhone'),r=val('receiverRef');if(!n||!p||!r){alert('Complète les trois champs.');return;}receipts.unshift({owner:user.phone,n,p,r,date:new Date().toLocaleString('fr-FR')});localStorage.setItem('sg_receipts',JSON.stringify(receipts));document.getElementById('receiveStatus').textContent='Demande de réception simulée enregistrée. Aucun argent crédité.';['receiverName','receiverPhone','receiverRef'].forEach(id=>document.getElementById(id).value='');}
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
 </script></body></html>
